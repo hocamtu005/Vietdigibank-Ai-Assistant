@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Brand Colors */
+  --color-primary: #285C4D;
+  --color-primary-500: #285C4D;
+  --color-primary-600: #224D40;
+  --color-primary-700: #1A3B31;
+  --color-secondary: #DDEBCF;
+  --color-secondary-300: #DDEBCF;
+  
+  /* Backgrounds */
+  --color-background: #E8F0D9;
+  --color-sidebar: #FBFCF8;
+  --color-surface: #FFFFFF;
+  
+  /* Neutrals */
+  --color-neutral-50: #FBFCF8;
+  --color-neutral-100: #F7F8F5;
+  --color-neutral-200: #EDF1EE;
+  --color-neutral-300: #E1E7E2;
+  --color-neutral-400: #CCD5CF;
+  --color-neutral-500: #AAB3AD;
+  --color-neutral-600: #7B847F;
+  --color-neutral-700: #5E6662;
+  --color-neutral-800: #3F4642;
+  --color-neutral-900: #252D29;
+  
+  /* Semantic Status */
+  --color-success-100: #DCEFE3;
+  --color-success-500: #28734D;
+  --color-warning-100: #F6EAC8;
+  --color-warning-500: #93661B;
+  --color-danger-100: #F5DEDA;
+  --color-danger-500: #A43F35;
+  --color-info-100: #DCEFF2;
+  --color-info-500: #287681;
+}
+
+:root {
+  --color-primary: #285C4D;
+  --color-primary-500: #285C4D;
+  --color-primary-600: #224D40;
+  --color-secondary: #DDEBCF;
+  --color-background: #E8F0D9;
+  --color-sidebar: #FBFCF8;
+  --color-surface: #FFFFFF;
+  --color-neutral-700: #5E6662;
+  --color-neutral-900: #252D29;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-neutral-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Hiệu ứng loan màu chuyển động mượt cho Sidebar */
+  .sidebar-ambient-light {
+    background: radial-gradient(circle at 15% 15%, rgba(221, 235, 207, 0.55) 0%, transparent 50%),
+                radial-gradient(circle at 85% 80%, rgba(40, 92, 77, 0.14) 0%, transparent 55%),
+                radial-gradient(circle at 50% 45%, rgba(221, 235, 207, 0.35) 0%, transparent 60%);
+    background-size: 160% 160%;
+    animation: sidebarColorBleed 10s ease-in-out infinite alternate;
+  }
+
+  .sidebar-ambient-dark {
+    background: radial-gradient(circle at 18% 12%, rgba(40, 92, 77, 0.35) 0%, transparent 48%),
+                radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.16) 0%, transparent 52%),
+                radial-gradient(circle at 40% 55%, rgba(40, 92, 77, 0.18) 0%, transparent 58%);
+    background-size: 160% 160%;
+    animation: sidebarColorBleed 10s ease-in-out infinite alternate;
+  }
+
+  .sidebar-active-flow {
+    background: linear-gradient(115deg, #285C4D 0%, #31705E 35%, #1E473B 65%, #285C4D 100%);
+    background-size: 220% 220%;
+    animation: sidebarActiveFlow 5s ease-in-out infinite;
+  }
+
+  /* Hiệu ứng loang màu chuyển động mượt cho Header (#FBFCF8 -> #E8F0D9) */
+  .header-gradient-surface {
+    background: linear-gradient(
+      105deg,
+      #FBFCF8 0%,
+      #F5F8EF 38%,
+      #E8F0D9 72%,
+      #F2F6EA 100%
+    );
+    background-size: 200% 200%;
+    animation: headerColorFlow 12s ease-in-out infinite alternate;
+  }
+
+  .header-ambient-bleed {
+    background: radial-gradient(circle at 20% 50%, rgba(221, 235, 207, 0.5) 0%, transparent 55%),
+                radial-gradient(circle at 82% 35%, rgba(40, 92, 77, 0.1) 0%, transparent 50%);
+    background-size: 160% 160%;
+    animation: sidebarColorBleed 10s ease-in-out infinite alternate;
+  }
+
+  .admin-header-surface {
+    background: linear-gradient(105deg, #171717 0%, #1A2B24 48%, #234438 100%);
+    background-size: 180% 180%;
+    animation: headerColorFlow 12s ease-in-out infinite alternate;
+  }
+
+  .admin-header-ambient {
+    background: radial-gradient(circle at 78% 28%, rgba(52, 211, 153, 0.14) 0%, transparent 44%);
+  }
+
+  /* Scoped geometry keeps the admin workspace compact without altering customer UI. */
+  .admin-portal .rounded-xl,
+  .admin-portal .rounded-2xl {
+    border-radius: 0.5rem;
+  }
+
+  .admin-portal main .bg-white.rounded-xl,
+  .admin-portal main .bg-white.rounded-2xl {
+    background-image: linear-gradient(135deg, #ffffff 0%, #fafbf9 100%);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  .admin-portal main .bg-white.rounded-xl:hover,
+  .admin-portal main .bg-white.rounded-2xl:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgb(37 45 41 / 8%);
+  }
+}
+
+@keyframes headerColorFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes sidebarColorBleed {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 60%;
+  }
+  100% {
+    background-position: 20% 100%;
+  }
+}
+
+@keyframes sidebarActiveFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-ambient-light,
+  .sidebar-ambient-dark,
+  .sidebar-active-flow,
+  .header-gradient-surface,
+  .header-ambient-bleed,
+  .admin-header-surface {
+    animation: none;
+  }
+}
