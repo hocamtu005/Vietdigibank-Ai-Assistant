@@ -1,6 +1,8 @@
 # VietDigiBank - AI Financial Assistant
 
-" Lưu ý: Dự án vẫn đang trong giai đoạn phát triển và sẽ còn update sau đó nữa "
+" Lưu ý: Dự án vẫn đang trong giai đoạn phát triển và sẽ còn update sau đó nữa. Đang tối ưu trên giao diện Mobile "
+
+ "VietDigiBank (Ngân hàng giả định)"
 
 ## 1. Giới thiệu dự án
 
@@ -167,3 +169,6 @@ flowchart LR
   uv run alembic upgrade head --sql
   python -m py_compile app/main.py app/api/v1/tools.py app/models/knowledge.py app/models/alert.py seed.py
   ```
+<img width="1905" height="862" alt="Screenshot 2026-12-06 151046" src="https://github.com/user-attachments/assets/a09c5f0c-a103-4828-b875-3206bc7ef518" />
+<img width="1901" height="866" alt="Screenshot 2026-12-06 151107" src="https://github.com/user-attachments/assets/7ee285a8-b847-44bf-8e7a-0ab3bd3c6bdd" />
+<img width="1901" height="865" alt="Screenshot 2026-12-06 151133" src="https://github.com/user-attachments/assets/4e24ebf1-e905-4375-98a0-b853a390d961" />
